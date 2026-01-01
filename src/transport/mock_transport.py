@@ -1,9 +1,11 @@
 from .transport import Transport
 
 class MockTransport(Transport):
-    def __init__(self, input_bytes: bytes = b''):
-        self.input_buffer = bytearray(input_bytes)
+    """A mock transport that can be connected to another MockTransport."""
+    def __init__(self):
+        self.input_buffer = bytearray()
         self.output_buffer = bytearray()
+        self.connected_transport = None
 
     def open(self):
         pass
@@ -11,13 +13,21 @@ class MockTransport(Transport):
     def close(self):
         pass
 
-    def read(self, size: int = 1) -> bytes:
+    def write(self, data: bytes):
+        """Write data to output buffer and deliver to connected transport if exists."""
+        self.output_buffer += data
+        if self.connected_transport:
+            self.connected_transport.input_buffer += data
+        return len(data)
+
+    def read(self, n: int = 1) -> bytes:
+        """Read up to n bytes from input buffer."""
         if not self.input_buffer:
             return b''
-        data = self.input_buffer[:size]
-        self.input_buffer = self.input_buffer[size:]
+        data = self.input_buffer[:n]
+        self.input_buffer = self.input_buffer[n:]
         return bytes(data)
 
-    def write(self, data: bytes) -> int:
-        self.output_buffer += data
-        return len(data)
+    def connect(self, other):
+        """Connect this transport to another one."""
+        self.connected_transport = other
