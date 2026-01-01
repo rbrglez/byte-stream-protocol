@@ -21,7 +21,8 @@ def test_write_stores_data_in_output_buffer():
 def test_read_returns_data_from_input_buffer():
     """Check that read() returns data from input buffer and removes it."""
     input_data = b'abcdef'
-    mock = MockTransport(input_bytes=input_data)
+    mock = MockTransport()
+    mock.input_buffer = input_data
     
     # Read 3 bytes
     result = mock.read(3)
@@ -46,7 +47,8 @@ def test_open_and_close_do_nothing():
 
 def test_write_then_read_independent_buffers():
     """Ensure write() and read() buffers are independent."""
-    mock = MockTransport(input_bytes=b'123')
+    mock = MockTransport()
+    mock.input_buffer = b'123'
     mock.write(b'abc')
     
     # Input buffer unchanged
