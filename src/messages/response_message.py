@@ -9,10 +9,10 @@ class ResponseMessage():
     def __init__(
         self,
         operation : Operation,
-        data : Optional[int],
         resp_code : ResponseCode, 
         data_bytes : int,
-        msg_id : int
+        msg_id : int,
+        data : Optional[int] = None,
     ):  
         if data_bytes not in self.VALID_DATA_BYTES:
             raise ValueError("data_bytes doesn't have a valid value")
