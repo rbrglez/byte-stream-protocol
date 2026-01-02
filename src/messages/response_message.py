@@ -1,15 +1,8 @@
 from enum import Enum
 from typing import Optional
 
-class Operation(Enum):
-    READ = 1
-    WRITE = 0
-
-class ResponseCode(Enum):
-    DECERR = 3
-    SLVERR = 2
-    EXOKAY = 1
-    OKAY = 0
+from .common_message import Operation
+from .common_message import ResponseCode
 
 class ResponseMessage():
     VALID_DATA_BYTES = (1, 2, 4, 8)

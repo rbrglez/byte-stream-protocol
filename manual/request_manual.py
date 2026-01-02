@@ -5,7 +5,7 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from src.messages.request_message import RequestMessage
-from src.messages.request_message import Operation
+from src.messages.common_message import Operation
 
 message = RequestMessage(
 	operation = Operation.WRITE,

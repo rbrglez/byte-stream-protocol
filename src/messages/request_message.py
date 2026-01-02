@@ -1,9 +1,7 @@
 from enum import Enum
 from typing import Optional
 
-class Operation(Enum):
-    READ = 1
-    WRITE = 0
+from .common_message import Operation
 
 class RequestMessage():
     VALID_ADDR_BYTES = (1, 2, 4, 8)
