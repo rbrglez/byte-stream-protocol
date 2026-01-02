@@ -4,10 +4,10 @@ import os
 # Add the root folder to Python path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from src.messages.request import Request
-from src.messages.request import Operation
+from src.messages.request_message import RequestMessage
+from src.messages.request_message import Operation
 
-message = Request(
+message = RequestMessage(
 	operation = Operation.WRITE,
 	addr = 0x3040,
 	data = 0x70000001,
@@ -18,8 +18,7 @@ message = Request(
 
 print(f"msg: {message.hex()}")
 
-#print(Request.decode)
-req = Request.decode(message)
+req = RequestMessage.decode(message)
 print(f"op = {req.operation}")
 print(f"addr = 0x{req.addr:X}")
 print(f"data = 0x{req.data:X}")

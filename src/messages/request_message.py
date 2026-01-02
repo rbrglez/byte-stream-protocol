@@ -5,7 +5,7 @@ class Operation(Enum):
     READ = 1
     WRITE = 0
 
-class Request():
+class RequestMessage():
     VALID_ADDR_BYTES = (1, 2, 4, 8)
     VALID_DATA_BYTES = (1, 2, 4, 8)
     def __init__(
@@ -53,7 +53,7 @@ class Request():
         return message
 
     @classmethod
-    def decode(cls, payload: bytes) -> "Request":
+    def decode(cls, payload: bytes) -> "RequestMessage":
         if len(payload) < 2:
             raise ValueError("Payload too short")
 
