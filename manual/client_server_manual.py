@@ -16,6 +16,8 @@ from src.framer.framer import Framer
 from src.register_client import RegisterClient
 from src.register_server import RegisterServer
 
+from src.memory.memory import Memory
+
 # -----------------------------
 # Setup Mock Transport
 # -----------------------------
@@ -26,9 +28,11 @@ server_transport = MockTransport()
 client_transport.connect(server_transport)
 server_transport.connect(client_transport)
 
+# Add memory for server
+memory = Memory(0x4000, 0xFF)
 
 client = RegisterClient(client_transport, addr_bytes = 2, data_bytes = 4)
-server = RegisterServer(server_transport)
+server = RegisterServer(server_transport, memory)
 
 # -----------------------------
 # Server thread
@@ -51,17 +55,39 @@ server_thread.start()
 # -----------------------------
 # Client actions
 # -----------------------------
+addr = 0x4000
+wr_data = 0x01020304
+
+print("\n=== CLIENT READ ===")
+resp_code, rd_data = client.read(addr)
+print(f"resp_code = {resp_code}, rd_data = 0x{rd_data:X}")
+
 print("\n=== CLIENT WRITE ===")
-addr = 0x1002
-value = 0x01020304
-client.write(addr, value)
+print(f"addr = 0x{addr:X}, wr_data = 0x{wr_data:X}")
+client.write(addr, wr_data)
 
 time.sleep(0.2)
 
 print("\n=== CLIENT READ ===")
-resp_code, read_value = client.read(addr)
-print(f"[CLIENT] Read value: 0x{read_value:X}")
-print(f"[CLIENT] Resp Code:  0x{resp_code:X}")
+resp_code, rd_data = client.read(addr)
+print(f"resp_code = {resp_code}, rd_data = 0x{rd_data:X}")
+
+print("\n=== CLIENT READ ILLEGAL ADDRESS ===")
+addr = 0x3FFF
+print(f"addr = 0x{addr:X}")
+try:
+	client.read(addr)
+except ValueError as ve:
+	print(ve)
+
+print("\n=== CLIENT WRITE ILLEGAL ADDRESS ===")
+addr = 0x4100
+print(f"addr = 0x{addr:X}")
+try:
+	client.write(addr,0)
+except ValueError as ve:
+	print(ve)
+
 
 # -----------------------------
 # Shutdown

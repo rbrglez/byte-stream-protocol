@@ -7,12 +7,16 @@ from .messages.response_message import ResponseMessage
 from .messages.common_message import Operation
 from .messages.common_message import ResponseCode
 
+from .memory.memory import Memory
+
 class RegisterServer(object):
     def __init__(
         self,
-        transport : Transport
+        transport : Transport,
+        memory    : Memory,
     ):
         self.framer = Framer(transport)
+        self.memory = memory
 
 
     def serve_once(self, timeout : float = 1.0) -> bool:
@@ -36,21 +40,38 @@ class RegisterServer(object):
 
 
         if req.operation == Operation.WRITE:
+
+            # Write to memory
+            try:
+                self.memory.write(req.addr, req.data)
+                resp_code = ResponseCode.OKAY
+            except ValueError as ve:
+                print(ve)
+                resp_code = ResponseCode.DECERR
+
             resp = ResponseMessage(
                 operation = req.operation,
-                resp_code = ResponseCode.OKAY,
+                resp_code = resp_code,
                 data_bytes = req.data_bytes,
                 msg_id = req.msg_id,
             )
 
         elif req.operation == Operation.READ:
-            # Hardcoded response message
+            # Read from memory
+            try:
+                data = 0
+                data = self.memory.read(req.addr)
+                resp_code = ResponseCode.OKAY
+            except ValueError as ve:
+                print(ve)
+                resp_code = ResponseCode.DECERR
+
             resp = ResponseMessage(
                 operation = req.operation,
-                resp_code = ResponseCode.OKAY,
-                data_bytes = 4,
+                resp_code = resp_code,
+                data_bytes = req.data_bytes,
                 msg_id = req.msg_id,
-                data = 0xDEAD_BEEF
+                data = data
             )
 
         self.framer.write(resp.encode())
