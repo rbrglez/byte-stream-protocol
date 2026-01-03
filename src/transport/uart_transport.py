@@ -2,7 +2,7 @@ from serial import Serial
 
 from .transport import Transport
 
-class UARTTransport(Transport):
+class UartTransport(Transport):
     """UART transport implementation using pyserial."""
 
     def __init__(self, port: str, baudrate: int = 115200, timeout: float = 1.0):
@@ -12,7 +12,7 @@ class UARTTransport(Transport):
         self._ser = None
 
     def open(self):
-        self._ser = serial.Serial(
+        self._ser = Serial(
             port=self.port,
             baudrate=self.baudrate,
             timeout=self.timeout
