@@ -10,7 +10,8 @@ from .messages.common_message import ResponseCode
 
 class RegisterClient(object):
 	def __init__(
-		self, transport : Transport, 
+		self, 
+		transport : Transport, 
 		addr_bytes : int, 
 		data_bytes : int
 	):
