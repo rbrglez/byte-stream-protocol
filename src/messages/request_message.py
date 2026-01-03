@@ -10,10 +10,10 @@ class RequestMessage():
         self,
         operation : Operation,
         addr : int,
-        data : Optional[int],
         addr_bytes : int, 
         data_bytes : int,
-        msg_id : int
+        msg_id : int,
+        data : Optional[int] = None,
     ):  
         if addr_bytes not in self.VALID_ADDR_BYTES:
             raise ValueError("addr_bytes doesn't have a valid value")
